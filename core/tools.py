@@ -125,3 +125,23 @@ class ToolManager:
 
             tool_result_messages.append(tool_result_message)
         return tool_result_messages
+
+    @classmethod
+    async def call_tool_by_name(
+        cls, clients: dict[str, MCPClient], tool_name: str, tool_input: dict
+    ) -> str:
+        """Call a tool directly and return combined text output."""
+        client = await cls._find_client_with_tool(
+            list(clients.values()), tool_name
+        )
+        if not client:
+            raise ValueError(f"Tool '{tool_name}' is not available")
+
+        tool_output = await client.call_tool(tool_name, tool_input)
+        if not tool_output or not tool_output.content:
+            return ""
+
+        text_parts = [
+            item.text for item in tool_output.content if isinstance(item, TextContent)
+        ]
+        return "\n".join(text_parts).strip()
