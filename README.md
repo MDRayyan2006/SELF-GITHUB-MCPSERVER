@@ -1,3 +1,12 @@
+# DEMO OF GITHUB SERVER 
+
+
+<img width="1169" height="425" alt="image" src="https://github.com/user-attachments/assets/ea49086e-258d-416e-b46c-8acb212cdf0c" />
+<img width="1126" height="670" alt="image" src="https://github.com/user-attachments/assets/bbc52062-fe33-413e-a729-2c21cc24c960" />
+
+
+
+
 # MCP Chat
 
 MCP Chat is a command-line interface application that enables interactive chat capabilities with AI models through the Groq API. The application supports document retrieval, command-based prompts, and extensible tool integrations via the MCP (Model Control Protocol) architecture.
